@@ -58,7 +58,7 @@ export const en: Dictionary = {
     facts: [
       { icon: 'map-pin', text: 'Lomas de Zamora, Buenos Aires' },
       { icon: 'briefcase', text: 'On-site, hybrid or remote' },
-      { icon: 'graduation', text: 'Programming Technician degree, UTN: December 2026' },
+      { icon: 'graduation', text: 'University Technician in Programming and Computer Systems, UTN: December 2026' },
     ],
     photoAlt: 'Ezequiel Bainer smiling, wearing a light blue T-shirt',
   },
@@ -371,7 +371,7 @@ export const en: Dictionary = {
     heading: 'About me',
     paragraphs: [
       "I graduated with a bachelor's degree in Occupational Health and Safety in 2021 and worked in the field analyzing processes, writing technical documentation and training teams. That's where I learned to look at how people work and to spot what is done by hand and could be done better.",
-      "Today I'm finishing the Programming Technician degree at UTN and I bring that perspective to software: first understand the real problem, then write clean, documented code.",
+      "Today I'm a University Technician in Programming and Computer Systems (UTN) and I bring that perspective to software: first understand the real problem, then write clean, documented code.",
       'Away from the computer, I like working out and going for bike rides.',
     ],
     photoAlt: 'Ezequiel riding a bike outdoors, with a light blue sky behind him',

@@ -58,7 +58,7 @@ export const es: Dictionary = {
     facts: [
       { icon: 'map-pin', text: 'Lomas de Zamora, Buenos Aires' },
       { icon: 'briefcase', text: 'Presencial, híbrido o remoto' },
-      { icon: 'graduation', text: 'Técnico en Programación, UTN: diciembre 2026' },
+      { icon: 'graduation', text: 'Técnico Universitario en Programación y Sistemas Informáticos, UTN: diciembre 2026' },
     ],
     photoAlt: 'Ezequiel Bainer sonriendo, con remera celeste',
   },
@@ -383,7 +383,7 @@ export const es: Dictionary = {
     heading: 'Sobre mí',
     paragraphs: [
       'Me recibí de Licenciado en Higiene y Seguridad en 2021 y trabajé en el área analizando procesos, armando documentación técnica y capacitando equipos. Ahí aprendí a mirar cómo trabaja la gente y a encontrar lo que se hace a mano y podría hacerse mejor.',
-      'Hoy estoy terminando la Tecnicatura en Programación en la UTN y llevo esa mirada al software: primero entender el problema real y después escribir código prolijo y documentado.',
+      'Hoy soy Técnico Universitario en Programación y Sistemas Informáticos (UTN) y llevo esa mirada al software: primero entender el problema real y después escribir código prolijo y documentado.',
       'Fuera de la compu me gusta entrenar y salir a andar en bicicleta.',
     ],
     photoAlt: 'Ezequiel andando en bicicleta al aire libre, con el cielo celeste de fondo',

@@ -8,6 +8,7 @@ import { MOBILE_MEDIA_QUERY } from '../core/media';
 import { Button } from '../ui/button';
 import { Lightbox } from '../ui/lightbox';
 import { TagList } from '../ui/tag-list';
+import { PhoneGallery } from './phone-gallery';
 
 /**
  * Página de caso de estudio (/proyectos/:slug y /en/projects/:slug).
@@ -15,7 +16,7 @@ import { TagList } from '../ui/tag-list';
  */
 @Component({
   selector: 'app-case-study-page',
-  imports: [NgOptimizedImage, RouterLink, Button, Lightbox, TagList],
+  imports: [NgOptimizedImage, RouterLink, Button, Lightbox, TagList, PhoneGallery],
   templateUrl: './case-study-page.html',
   styleUrl: './case-study-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

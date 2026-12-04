@@ -39,6 +39,7 @@ export const en: Dictionary = {
     close: 'Close',
     previousScreenshot: 'Previous screenshot',
     nextScreenshot: 'Next screenshot',
+    screenshotCount: (current, total) => `${current} of ${total}`,
     copyEmail: 'Copy email',
     emailCopied: 'Email copied',
   },

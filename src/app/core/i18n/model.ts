@@ -130,6 +130,8 @@ export interface Dictionary {
     close: string;
     previousScreenshot: string;
     nextScreenshot: string;
+    /** Posición en la galería de celulares, por ejemplo "3 de 8". */
+    screenshotCount: (current: number, total: number) => string;
     copyEmail: string;
     emailCopied: string;
   };

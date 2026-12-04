@@ -125,22 +125,7 @@ dd {
   outline-color: var(--color-sky);
 }
 
-/* Celular, pantallas de celular: carrusel. Cada captura ocupa el 70% del ancho
-   y se asoma la siguiente, así se nota que hay más. */
-.gallery:not(.wide) {
-  display: flex;
-  gap: var(--space-3);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--space-4);
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-navy-line) transparent;
-}
-
-.gallery:not(.wide) li {
-  flex: 0 0 70%;
-  scroll-snap-align: start;
-}
+/* Las capturas de celular las maneja app-phone-gallery (marcos de celular, de a una en mobile). */
 
 /* Capturas de escritorio: una debajo de la otra, con un ancho máximo cómodo. */
 .gallery.wide {
@@ -237,16 +222,6 @@ ul.prose {
 
   .media {
     min-height: 26rem;
-  }
-
-  /* Escritorio: grilla centrada de hasta 4 por fila, sin que crezcan de más. */
-  .gallery:not(.wide) {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 12rem));
-    justify-content: center;
-    gap: var(--space-6);
-    padding: var(--space-8) var(--space-6);
-    overflow: visible;
   }
 
   .gallery.wide {

@@ -38,32 +38,36 @@
       <div class="media">{{ cs.media }}</div>
     } @else {
       <!-- Capturas de escritorio (apaisadas): una por fila.
-           De celular: carrusel horizontal en mobile y grilla centrada en escritorio.
+           De celular: dentro de marcos de celular (app-phone-gallery), de a una en mobile.
            Cada captura se abre en grande en la misma pantalla (app-lightbox). El href a la
            imagen queda como respaldo si el JS todavía no cargó. -->
       @let wide = cs.media[0].width > cs.media[0].height;
       <div class="gallery-band reveal">
-        <ul class="gallery" [class.wide]="wide" [attr.aria-label]="t().ui.screenshots">
-          @for (shot of cs.media; track shot.src) {
-            <li>
-              <!-- En mobile se ve el recorte con zoom; al tocarla, el visor muestra la captura completa. -->
-              <a [href]="shot.src" (click)="lightbox.open($index, $event)">
-                <picture>
-                  @if (shot.mobile; as mobile) {
-                    <source [attr.media]="mobileQuery" [attr.srcset]="mobile.src" [attr.width]="mobile.width" [attr.height]="mobile.height" />
-                  }
-                  <img
-                    [ngSrc]="shot.src"
-                    [alt]="shot.alt"
-                    [width]="shot.width"
-                    [height]="shot.height"
-                    [sizes]="wide ? '(min-width: 64rem) 56rem, 100vw' : '(min-width: 48rem) 12rem, 70vw'"
-                  />
-                </picture>
-              </a>
-            </li>
-          }
-        </ul>
+        @if (!wide) {
+          <app-phone-gallery [shots]="cs.media" (opened)="lightbox.open($event.index, $event.event)" />
+        } @else {
+          <ul class="gallery wide" [attr.aria-label]="t().ui.screenshots">
+            @for (shot of cs.media; track shot.src) {
+              <li>
+                <!-- En mobile se ve el recorte con zoom; al tocarla, el visor muestra la captura completa. -->
+                <a [href]="shot.src" (click)="lightbox.open($index, $event)">
+                  <picture>
+                    @if (shot.mobile; as mobile) {
+                      <source [attr.media]="mobileQuery" [attr.srcset]="mobile.src" [attr.width]="mobile.width" [attr.height]="mobile.height" />
+                    }
+                    <img
+                      [ngSrc]="shot.src"
+                      [alt]="shot.alt"
+                      [width]="shot.width"
+                      [height]="shot.height"
+                      sizes="(min-width: 64rem) 56rem, 100vw"
+                    />
+                  </picture>
+                </a>
+              </li>
+            }
+          </ul>
+        }
       </div>
       <app-lightbox #lightbox [shots]="cs.media" />
     }

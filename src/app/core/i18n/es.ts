@@ -10,13 +10,13 @@ export const es: Dictionary = {
   lang: 'es',
   locale: 'es_AR',
   seo: {
-    homeTitle: 'Ezequiel Bainer · Desarrollador Full Stack Junior',
+    homeTitle: 'Ezequiel Bainer · Desarrollador Full Stack',
     homeDescription:
-      'Desarrollador Full Stack Junior en Buenos Aires. Proyectos con Angular, TypeScript, Supabase y PostgreSQL. Disponible para trabajo presencial, híbrido o remoto.',
+      'Desarrollador Full Stack en Buenos Aires. Proyectos con Angular, TypeScript, Supabase y PostgreSQL. Disponible para trabajo presencial, híbrido o remoto.',
     caseTitle: (name) => `${name}: caso de estudio · Ezequiel Bainer`,
-    jobTitle: 'Desarrollador Full Stack Junior',
+    jobTitle: 'Desarrollador Full Stack',
     ogImageAlt:
-      'Ezequiel Bainer, Desarrollador Full Stack Junior, con su foto sobre un arco azul marino',
+      'Ezequiel Bainer, Desarrollador Full Stack, con su foto sobre un arco azul marino',
   },
   ui: {
     skipLink: 'Saltar al contenido',
@@ -52,7 +52,7 @@ export const es: Dictionary = {
   nav: { projects: 'Proyectos', experience: 'Experiencia', contact: 'Contacto' },
   hero: {
     name: 'Ezequiel Bainer',
-    role: 'Desarrollador Full Stack Junior',
+    role: 'Desarrollador Full Stack',
     intro:
       'Construyo aplicaciones web con Angular, TypeScript y Supabase. Antes de programar trabajé en Higiene y Seguridad analizando procesos, y de ahí me quedó una costumbre: primero entiendo cómo trabaja la gente y después escribo el código.',
     facts: [
@@ -390,7 +390,7 @@ export const es: Dictionary = {
   },
   contact: {
     heading: 'Contacto',
-    text: 'Estoy buscando mi primer puesto como desarrollador full stack. Para una búsqueda abierta o una entrevista, estos son mis datos de contacto.',
+    text: 'Estoy abierto a nuevas oportunidades como desarrollador full stack. Para una búsqueda o una entrevista, estos son mis datos de contacto.',
     email: PROFILE.email,
     phone: '+54 11 3602-8457',
     phoneLabel: 'Llamar al +54 11 3602-8457',

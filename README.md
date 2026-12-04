@@ -1,6 +1,6 @@
 # Portfolio de Ezequiel Bainer
 
-Mi portfolio como desarrollador Full Stack Junior: proyectos con caso de estudio, experiencia, stack y contacto, en español e inglés.
+Mi portfolio como desarrollador Full Stack: proyectos con caso de estudio, experiencia, stack y contacto, en español e inglés.
 
 **[ezequielbainer.com.ar](https://ezequielbainer.com.ar)** · [English version](https://ezequielbainer.com.ar/en)
 

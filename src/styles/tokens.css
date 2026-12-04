@@ -20,6 +20,7 @@
   --color-navy: #1B2A3A;            /* FONDO de la sección de proyectos, footer y botón de menú */
   --color-navy-surface: #243648;    /* tarjetas sobre navy */
   --color-navy-line: #33495F;       /* tags y divisores sobre navy */
+  --color-device: #0E1620;          /* bisel de los celulares y marcos de navegador; no cambia de noche */
   --color-terracotta: #B4523A;      /* SOLO el CTA primario (texto blanco) y el círculo del hero */
   --color-terracotta-dark: #8E3F2C; /* hover del CTA */
   --color-peach: #E9C9BE;           /* fondo de apoyo y la bolita chica del hero */
@@ -54,6 +55,8 @@
   --fs-md: 1.0625rem; /* 17: párrafo del hero, botones */
   --fs-lg: 1.375rem;  /* 22: rol bajo el nombre */
   --fs-h3: clamp(1.5rem, 3vw, 1.875rem);
+  --fs-project: clamp(2rem, 4vw, 2.75rem);           /* nombre de proyecto mediano */
+  --fs-project-featured: clamp(2.75rem, 6vw, 4rem); /* nombre del proyecto destacado */
   --fs-h2: clamp(2.25rem, 4.5vw, 3.25rem);
   --fs-h1: clamp(3rem, 7vw, 5.25rem);
 

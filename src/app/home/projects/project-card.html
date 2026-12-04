@@ -18,19 +18,32 @@
     }
   }
 
+  <!-- Cada captura va dentro del dispositivo que le corresponde: las verticales en un
+       celular, las horizontales en una ventana de navegador (ver frameFor). -->
   <ng-template #shots>
     @for (shot of project().media; track $index) {
       @if (typeof shot === 'string') {
-        <div class="shot">{{ shot }}</div>
+        <div class="device browser">
+          <div class="screen placeholder">{{ shot }}</div>
+        </div>
+      } @else if (frameFor(shot) === 'phone') {
+        <div class="device phone">
+          <div class="screen">
+            <img [ngSrc]="shot.src" [alt]="shot.alt" fill sizes="(min-width: 80rem) 12rem, 34vw" />
+          </div>
+        </div>
       } @else {
-        <!-- <picture>: en mobile, el recorte con zoom (si la captura lo tiene); en el resto, la captura completa. -->
-        <div class="shot has-img">
-          <picture>
-            @if (shot.mobile; as mobile) {
-              <source [attr.media]="mobileQuery" [attr.srcset]="mobile.src" [attr.width]="mobile.width" [attr.height]="mobile.height" />
-            }
-            <img [ngSrc]="shot.src" [alt]="shot.alt" fill [sizes]="featured() ? '(min-width: 48rem) 7rem, 30vw' : '(min-width: 80rem) 30rem, 100vw'" />
-          </picture>
+        <div class="device browser">
+          <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <!-- <picture>: en mobile, el recorte con zoom (si la captura lo tiene); en el resto, la captura completa. -->
+          <div class="screen" [style.--ratio]="shot.width + ' / ' + shot.height">
+            <picture>
+              @if (shot.mobile; as mobile) {
+                <source [attr.media]="mobileQuery" [attr.srcset]="mobile.src" [attr.width]="mobile.width" [attr.height]="mobile.height" />
+              }
+              <img [ngSrc]="shot.src" [alt]="shot.alt" fill sizes="(min-width: 64rem) 48rem, 100vw" />
+            </picture>
+          </div>
         </div>
       }
     }
@@ -56,7 +69,7 @@
 
     <app-tag-list [tags]="project().tags" [onDark]="true" />
 
-    <!-- Mismos links en todas las tarjetas: la jerarquía la da el tamaño, no los botones. -->
+    <!-- Mismos links en todos los proyectos: la jerarquía la da el tamaño, no los botones. -->
     <ul class="links">
       @if (casePath(); as path) {
         <li><a [routerLink]="path">{{ t().ui.viewCase }}</a></li>

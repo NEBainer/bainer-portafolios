@@ -2,155 +2,138 @@
   display: block;
 }
 
+/* Sin fondo de tarjeta: el proyecto va directo sobre el navy y los dispositivos son
+   lo que se destaca. Mobile-first: captura arriba, texto abajo. */
 article {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  height: 100%;
-  padding: var(--space-4);
-  border-radius: var(--radius-lg);
-  background: var(--color-navy-surface);
-}
-
-/* Al pasar el mouse la tarjeta se eleva y la captura se acerca un poco.
-   Solo en dispositivos con mouse: en táctil el "hover" queda pegado después de tocar. */
-article {
-  transition:
-    translate var(--duration-base) var(--ease-out),
-    box-shadow var(--duration-base) var(--ease-out);
-}
-
-.media img {
-  transition: scale 0.6s var(--ease-out);
-}
-
-@media (hover: hover) {
-  article:hover {
-    translate: 0 -6px;
-    box-shadow: var(--shadow-lift);
-  }
-
-  article:hover .media img {
-    scale: 1.04;
-  }
-}
-
-:host(.featured) article {
-  gap: var(--space-5);
-  border-radius: var(--radius-xl);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* sin esto, los celulares ensanchan la columna */
+  gap: var(--space-6);
 }
 
 /* ---------- Capturas ---------- */
-a.media {
-  cursor: pointer;
+.media {
+  display: block;
+  color: inherit;
+  text-decoration: none;
 }
 
-.media {
+/* Escena del destacado: celulares sobre un arco (repite el arco de la foto del hero).
+   overflow: clip y no hidden: hidden la volvería un contenedor de scroll y las
+   animaciones con view() dejarían de seguir el scroll de la página. */
+:host(.featured) .media {
+  position: relative;
+  isolation: isolate;
   display: flex;
   justify-content: center;
-  align-items: center;
-  height: 9.5rem;
-  border-radius: var(--radius-md);
-  background: var(--color-sky-soft);
-  overflow: hidden;
-}
-
-:host(.featured) .media {
-  align-items: flex-end;
-  gap: var(--space-3);
-  height: 14rem;
-  padding-top: var(--space-5);
-  background: var(--color-sky);
-}
-
-.shot {
-  padding: var(--space-2);
-  color: var(--color-navy);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  text-align: center;
-}
-
-/* En el destacado, cada captura simula una pantalla de celular. */
-:host(.featured) .shot {
-  display: flex;
-  align-items: center;
-  width: 5.25rem;
-  height: 92%;
-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-  background: var(--color-bg);
-}
-:host(.featured) .shot:nth-child(2) {
-  height: 100%;
-  background: var(--color-surface);
-}
-
-/* Captura real: llena su caja y se recorta desde arriba (ahí está lo importante de cada pantalla). */
-.shot.has-img {
-  position: relative;
-  align-self: stretch;
-  padding: 0;
-  overflow: hidden;
-}
-
-/* En el destacado, cada captura mantiene la proporción del celular y se corta abajo,
-   como si los teléfonos asomaran desde el borde. La del medio queda un poco más alta. */
-:host(.featured) .media:has(.has-img) {
   align-items: flex-start;
+  height: 25rem;
+  margin-inline: calc(-1 * var(--gutter));
+  overflow: clip;
 }
 
-:host(.featured) .shot.has-img,
-:host(.featured) .shot.has-img:nth-child(2) {
-  align-self: flex-start;
-  flex: 0 0 auto;
-  width: min(28%, 10rem);
-  height: auto;
-  aspect-ratio: 1 / 2;
-  margin-top: var(--space-3);
-}
-
-:host(.featured) .shot.has-img:nth-child(2) {
-  margin-top: 0;
-}
-
-:host(:not(.featured)) .shot.has-img {
-  width: 100%;
-}
-
-/* El <picture> ocupa toda la caja: es el padre posicionado que necesita la img con `fill`. */
-.shot.has-img picture {
+:host(.featured) .media::before {
+  content: '';
   position: absolute;
-  inset: 0;
+  inset: var(--space-12) 8% 0;
+  z-index: -1;
+  border-radius: var(--radius-pill) var(--radius-pill) 0 0;
+  background: var(--color-navy-surface);
 }
 
-.shot.has-img img {
+.device {
+  border: 1px solid var(--color-navy-line);
+  background: var(--color-device);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.screen {
+  position: relative;
+  overflow: clip;
+}
+
+.screen img {
   object-fit: cover;
   object-position: top;
 }
 
-/* Mobile: la captura va de borde a borde de la tarjeta (sin el padding de los costados)
-   y es más alta. Con el recorte de mobile, se lee a 390px. */
-@media (max-width: 47.99rem) {
-  .media {
-    margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) 0;
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+/* Celular: bisel oscuro y pantalla 1:2 (las capturas de LA MESA son 480×960).
+   Mobile: abanico. Los de los costados más chicos, girados y por detrás; el del medio adelante. */
+.phone {
+  flex: 0 0 auto;
+  width: min(34%, 9rem);
+  margin-top: 4.5rem;
+  padding: 0.4rem;
+  border-radius: 2rem;
+}
+
+.phone .screen {
+  aspect-ratio: 1 / 2;
+  border-radius: 1.6rem;
+}
+
+.phone:nth-child(1) {
+  rotate: -7deg;
+  margin-right: -1.5rem;
+}
+
+.phone:nth-child(2) {
+  z-index: 1;
+  width: min(40%, 10.5rem);
+  margin-top: var(--space-6);
+}
+
+.phone:nth-child(3) {
+  rotate: 7deg;
+  margin-left: -1.5rem;
+}
+
+/* Ventana de navegador: barra con tres puntos (decorativa) y la captura. */
+.browser {
+  border-radius: var(--radius-md);
+  overflow: clip;
+}
+
+.browser-bar {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.65rem 0.85rem;
+}
+
+.browser-bar i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--color-navy-line);
+}
+
+/* En mobile se usa el recorte con zoom (3:2); desde tablet, la captura completa. */
+.browser .screen {
+  aspect-ratio: 3 / 2;
+}
+
+.browser img {
+  transition: scale 0.6s var(--ease-out);
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-sky-soft);
+  color: var(--color-navy);
+  font: var(--fs-xs) var(--font-mono);
+}
+
+/* Al pasar el mouse por las capturas: el celular sube un poco y la web se acerca.
+   Solo con mouse (en táctil el hover queda pegado). transform y no translate:
+   translate lo usa la animación de entrada y no se pisan. */
+@media (hover: hover) {
+  a.media:hover .phone {
+    transform: translateY(-0.5rem) scale(1.03);
   }
 
-  :host(:not(.featured)) .media {
-    height: auto;
-    aspect-ratio: 3 / 2;
-  }
-
-  /* LA MESA: celulares más grandes (antes quedaban de ~80px de ancho). */
-  /* La caja es un poco más baja que los celulares: asoman desde el borde de abajo, como en escritorio. */
-  :host(.featured) .media {
-    height: 16rem;
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-  }
-
-  :host(.featured) .shot.has-img,
-  :host(.featured) .shot.has-img:nth-child(2) {
-    width: 32%;
+  a.media:hover .browser img {
+    scale: 1.03;
   }
 }
 
@@ -159,12 +142,13 @@ a.media {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding-inline: var(--space-1);
 }
 
-.chips,
-.bullets,
-.links {
+:host(.featured) .body {
+  gap: var(--space-4);
+}
+
+ul {
   margin: 0;
   padding: 0;
 }
@@ -173,36 +157,44 @@ a.media {
 .links {
   display: flex;
   flex-wrap: wrap;
-  list-style: none;
-}
-
-.chips {
   gap: var(--space-2);
+  list-style: none;
 }
 
 h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--fs-h3);
+  font-size: var(--fs-project);
   font-weight: 800;
   line-height: var(--lh-heading);
 }
 
+:host(.featured) h3 {
+  font-size: var(--fs-project-featured);
+}
+
 .description {
+  max-width: var(--measure);
   margin: 0;
   color: var(--color-text-on-navy-soft);
+}
+
+:host(.featured) .description {
+  font-size: var(--fs-md);
 }
 
 .bullets {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  max-width: var(--measure);
   padding-left: var(--space-5);
   color: var(--color-text-on-navy-muted);
 }
 
 .links {
-  gap: 0 var(--space-5);
+  column-gap: var(--space-5);
+  row-gap: 0;
 }
 
 .links a,
@@ -216,9 +208,6 @@ h3 {
   color: var(--color-sky);
   font-weight: 600;
   text-underline-offset: 4px;
-}
-
-.links a {
   transition: color var(--duration-fast) ease;
 }
 
@@ -236,45 +225,129 @@ h3 {
   margin: 0;
 }
 
+/* ---------- Tablet ---------- */
 @media (min-width: 48rem) {
-  article {
-    padding: var(--space-6);
-  }
-
   :host(.featured) .media {
-    height: 18rem;
+    height: 31rem;
+    margin-inline: 0;
   }
 
-  :host(.featured) .shot {
-    width: 7rem;
+  .phone {
+    width: 11rem;
+    margin-top: 5.5rem;
+  }
+
+  .phone:nth-child(2) {
+    width: 12.5rem;
+  }
+
+  .browser .screen {
+    aspect-ratio: var(--ratio, 16 / 10);
   }
 }
 
-/* Escritorio: las tarjetas de la misma fila se estiran a la misma altura;
-   la captura absorbe el espacio extra para que no quede un hueco abajo. */
+/* ---------- Escritorio ancho: las webs en fila, alternando el lado de la captura ---------- */
+@media (min-width: 64rem) {
+  :host(:not(.featured)) article {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: center;
+    gap: var(--space-12);
+  }
+
+  :host(.reverse) article {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  }
+
+  :host(.reverse) .media {
+    order: 2;
+  }
+}
+
+/* ---------- Escritorio: LA MESA con el texto a la izquierda y los celulares en fila ---------- */
 @media (min-width: 80rem) {
-  .media {
-    flex: 1 0 9.5rem;
-    height: auto;
+  :host(.featured) article {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: var(--space-16);
   }
 
   :host(.featured) .media {
-    flex-basis: 18rem;
+    order: 2;
+    gap: var(--space-5);
+    height: 35rem;
   }
 
-  /* La caja crece a la altura de los medianos: los celulares se agrandan y se centran. */
-  :host(.featured) .media:has(.has-img) {
-    align-items: center;
+  :host(.featured) .media::before {
+    inset-inline: 0;
   }
 
-  :host(.featured) .shot.has-img,
-  :host(.featured) .shot.has-img:nth-child(2) {
-    align-self: center;
+  /* :nth-child(n) para igualar la especificidad de las reglas del abanico y pisarlas. */
+  .phone:nth-child(n) {
     width: min(30%, 12rem);
+    margin: 0;
+    rotate: none;
   }
 
-  /* La del medio, un poco más arriba que las de los costados. */
-  :host(.featured) .shot.has-img:nth-child(2) {
-    translate: 0 calc(-1 * var(--space-4));
+  /* Escalonados: el del medio más arriba. */
+  .phone:nth-child(1) {
+    margin-top: 7rem;
+  }
+
+  .phone:nth-child(2) {
+    margin-top: var(--space-6);
+  }
+
+  .phone:nth-child(3) {
+    margin-top: 9rem;
+  }
+}
+
+/* ---------- Movimiento al scrollear ----------
+   Los celulares suben desde distintas distancias (el del medio llega primero) y las
+   ventanas entran desde su lado. Sin soporte o con reduced-motion: todo quieto en su lugar. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .phone {
+      animation: device-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    .phone:nth-child(1) {
+      --rise: 3rem;
+    }
+
+    .phone:nth-child(2) {
+      --rise: 1.5rem;
+      animation-range: entry 0% cover 30%;
+    }
+
+    .phone:nth-child(3) {
+      --rise: 4rem;
+    }
+
+    /* Arranca con la ventana ya bastante a la vista, para que se vea el movimiento. */
+    .browser {
+      animation: device-slide linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 50%;
+    }
+
+    :host(.reverse) .browser {
+      --from: 2rem;
+    }
+  }
+}
+
+@keyframes device-rise {
+  from {
+    translate: 0 var(--rise, 2rem);
+  }
+}
+
+@keyframes device-slide {
+  from {
+    opacity: 0;
+    translate: var(--from, -2rem) 0;
   }
 }

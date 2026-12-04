@@ -4,13 +4,12 @@
     <p>{{ t().projects.intro }}</p>
   </header>
 
-  <div class="grid">
-    <app-project-card class="reveal" [project]="t().projects.featured" [featured]="true" />
-    <div class="medium">
-      @for (project of t().projects.medium; track project.name) {
-        <app-project-card class="reveal" [project]="project" />
-      }
-    </div>
+  <!-- Los dispositivos tienen su propia animación de entrada (project-card.css): sin .reveal. -->
+  <div class="showcase">
+    <app-project-card [project]="t().projects.featured" [featured]="true" />
+    @for (project of t().projects.medium; track project.name; let odd = $odd) {
+      <app-project-card [project]="project" [reverse]="odd" />
+    }
   </div>
 
   <div class="others reveal">

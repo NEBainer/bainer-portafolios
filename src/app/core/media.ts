@@ -1,3 +1,5 @@
+import type { Media } from './i18n/model';
+
 /**
  * Capturas de los proyectos (en public/img/proyectos/): del celular de Ezequiel y de las que
  * le pasaron por WhatsApp (LA MESA, octubre 2026), de la demo (Aroma & Miga, productos destacados, y Fotograma).
@@ -36,3 +38,11 @@ export const SHOTS = {
 
 /** Desde dónde se usa el recorte de mobile (hasta antes del breakpoint de tablet, 48rem). */
 export const MOBILE_MEDIA_QUERY = '(max-width: 47.99rem)';
+
+/**
+ * En qué marco va una captura en la home: las verticales (LA MESA) en un celular,
+ * las horizontales en una ventana de navegador. Un placeholder va como navegador.
+ */
+export function frameFor(media: Media): 'phone' | 'browser' {
+  return typeof media !== 'string' && media.height > media.width ? 'phone' : 'browser';
+}

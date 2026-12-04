@@ -6,6 +6,7 @@ import { I18n } from '../../core/i18n/i18n.service';
 import { MOBILE_MEDIA_QUERY, frameFor } from '../../core/media';
 import { ProjectCard as ProjectCardData } from '../../core/i18n/model';
 import { Chip } from '../../ui/chip';
+import { RevealOnce } from '../../ui/reveal-once';
 import { TagList } from '../../ui/tag-list';
 
 /**
@@ -21,6 +22,7 @@ import { TagList } from '../../ui/tag-list';
   templateUrl: './project-card.html',
   styleUrl: './project-card.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  hostDirectives: [RevealOnce],
   host: { '[class.featured]': 'featured()', '[class.reverse]': 'reverse()' },
 })
 export class ProjectCard {

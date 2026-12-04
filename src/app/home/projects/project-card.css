@@ -43,7 +43,6 @@ article {
 .device {
   border: 1px solid var(--color-navy-line);
   background: var(--color-device);
-  transition: transform var(--duration-base) var(--ease-out);
 }
 
 .screen {
@@ -126,7 +125,7 @@ article {
 
 /* Al pasar el mouse por las capturas: el celular sube un poco y la web se acerca.
    Solo con mouse (en táctil el hover queda pegado). transform y no translate:
-   translate lo usa la animación de entrada y no se pisan. */
+   translate lo usa la animación de entrada y así no se pisan. */
 @media (hover: hover) {
   a.media:hover .phone {
     transform: translateY(-0.5rem) scale(1.03);
@@ -302,52 +301,42 @@ h3 {
   }
 }
 
-/* ---------- Movimiento al scrollear ----------
-   Los celulares suben desde distintas distancias (el del medio llega primero) y las
-   ventanas entran desde su lado. Sin soporte o con reduced-motion: todo quieto en su lugar. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .phone {
-      animation: device-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 40%;
-    }
-
-    .phone:nth-child(1) {
-      --rise: 3rem;
-    }
-
-    .phone:nth-child(2) {
-      --rise: 1.5rem;
-      animation-range: entry 0% cover 30%;
-    }
-
-    .phone:nth-child(3) {
-      --rise: 4rem;
-    }
-
-    /* Arranca con la ventana ya bastante a la vista, para que se vea el movimiento. */
-    .browser {
-      animation: device-slide linear both;
-      animation-timeline: view();
-      animation-range: entry 60% cover 50%;
-    }
-
-    :host(.reverse) .browser {
-      --from: 2rem;
-    }
+/* ---------- Animación de entrada (una sola vez) ----------
+   RevealOnce pone .reveal-pending mientras el proyecto está abajo de la pantalla y la saca
+   cuando entra: los celulares suben desde distintas distancias (el del medio primero) y las
+   ventanas entran desde su lado. No se repite al volver a scrollear. Con reduced-motion, nada. */
+@media (prefers-reduced-motion: no-preference) {
+  .device {
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      translate 0.8s var(--ease-out),
+      opacity 0.6s var(--ease-out);
   }
-}
 
-@keyframes device-rise {
-  from {
-    translate: 0 var(--rise, 2rem);
+  .phone:nth-child(1) {
+    --rise: 3rem;
+    transition-delay: 0s, 0.1s, 0s;
   }
-}
 
-@keyframes device-slide {
-  from {
+  .phone:nth-child(2) {
+    --rise: 1.5rem;
+  }
+
+  .phone:nth-child(3) {
+    --rise: 4rem;
+    transition-delay: 0s, 0.18s, 0s;
+  }
+
+  :host(.reveal-pending) .phone {
+    translate: 0 var(--rise);
+  }
+
+  :host(.reveal-pending) .browser {
     opacity: 0;
-    translate: var(--from, -2rem) 0;
+    translate: -2rem 0;
+  }
+
+  :host(.reveal-pending.reverse) .browser {
+    translate: 2rem 0;
   }
 }

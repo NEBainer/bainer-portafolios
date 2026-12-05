@@ -37,7 +37,14 @@ import { Icon } from './icon';
     >
       @if (current(); as shot) {
         <figure>
-          <img [src]="shot.src" [alt]="shot.alt" [width]="shot.width" [height]="shot.height" />
+          <!-- Capturas verticales (de celular): dentro del mismo marco que en la galería. -->
+          @if (shot.height > shot.width) {
+            <span class="phone">
+              <img [src]="shot.src" [alt]="shot.alt" [width]="shot.width" [height]="shot.height" />
+            </span>
+          } @else {
+            <img [src]="shot.src" [alt]="shot.alt" [width]="shot.width" [height]="shot.height" />
+          }
           <figcaption>
             <span>{{ shot.alt }}</span>
             @if (shots().length > 1) {
@@ -119,6 +126,24 @@ import { Icon } from './icon';
       border-radius: var(--radius-sm);
       object-fit: contain;
       box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.6);
+    }
+
+    /* Marco de celular: mismo bisel que app-phone-gallery, un poco más grueso porque se ve más grande.
+       La captura se muestra entera (sin recorte), así que el marco toma su proporción real. */
+    .phone {
+      display: block;
+      padding: 0.5rem;
+      border: 1px solid var(--color-navy-line);
+      border-radius: 2.25rem;
+      background: var(--color-device);
+      box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.6);
+    }
+
+    .phone img {
+      /* Descuenta el bisel para que el celular entero entre en pantalla. */
+      max-height: calc(100dvh - 11rem);
+      border-radius: 1.75rem;
+      box-shadow: none;
     }
 
     figcaption {
@@ -235,10 +260,10 @@ export class Lightbox {
     this.index.update((i) => (i + delta + total) % total);
   }
 
-  /** Un toque que no cae en la imagen ni en un botón es "afuera": cierra. */
+  /** Un toque que no cae en la imagen, su marco ni un botón es "afuera": cierra. */
   protected onClick(event: MouseEvent): void {
     const target = event.target as HTMLElement;
-    if (!target.closest('img, button')) this.close();
+    if (!target.closest('img, button, .phone')) this.close();
   }
 
   protected onKeydown(event: KeyboardEvent): void {

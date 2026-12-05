@@ -23,7 +23,8 @@ export const CV_PATH = {
 export const REPOS = {
   laMesa: 'https://github.com/NEBainer/losjuniors-2026',
   fotograma: 'https://github.com/NEBainer/Ezequiel-Bainer-tp1-prog4-2026-c2',
-  gigashop: 'https://github.com/NEBainer/BainerCichelli.TP',
+  fichin: 'https://github.com/NEBainer/EZEQUIEL-BAINER-TP2-PROG4-2026-C2',
+  gigashop:'https://github.com/NEBainer/BainerCichelli.TP',
   promedio: 'https://github.com/NEBainer/proyecto-promedio',
   reservas: 'https://github.com/NEBainer/sistema-reservas-springboot',
   aromaYMiga: 'https://github.com/NEBainer/aroma-y-miga-website',

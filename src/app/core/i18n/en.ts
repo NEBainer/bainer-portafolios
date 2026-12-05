@@ -118,6 +118,12 @@ export const en: Dictionary = {
     othersHeading: 'Other projects',
     others: [
       {
+        name: 'Fichín',
+        summary:
+          'Full stack social network with posts, likes, comments and an admin panel. Angular front end and a NestJS REST API with MongoDB and JWT.',
+        href: REPOS.fichin,
+      },
+      {
         name: 'GigaShop',
         summary: 'I developed the backend (REST API with Node, Express and Prisma), in a team of 2.',
         href: REPOS.gigashop,

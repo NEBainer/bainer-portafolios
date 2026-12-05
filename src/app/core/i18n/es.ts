@@ -122,6 +122,12 @@ export const es: Dictionary = {
     othersHeading: 'Otros proyectos',
     others: [
       {
+        name: 'Fichín',
+        summary:
+          'Red social full stack con publicaciones, me gusta, comentarios y panel de administración. Front en Angular y API REST en NestJS con MongoDB y JWT.',
+        href: REPOS.fichin,
+      },
+      {
         name: 'GigaShop',
         summary: 'Desarrollé el backend (API REST con Node, Express y Prisma), en equipo de 2.',
         href: REPOS.gigashop,

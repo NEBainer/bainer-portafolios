@@ -86,7 +86,7 @@ export const es: Dictionary = {
           ...SHOTS.laMesaPortada,
           alt: 'Pantalla de inicio de LA MESA con el logo y los integrantes del equipo',
         },
-        { ...SHOTS.laMesaJuegos, alt: 'Listado de juegos con el descuento de cada uno y si ya se jugó' },
+        { ...SHOTS.laMesaJuegos, alt: 'Listado de juegos con el descuento que da cada uno en el primer intento' },
       ],
     },
     medium: [
@@ -254,15 +254,33 @@ export const es: Dictionary = {
           alt: 'Pantalla de inicio de LA MESA con el logo y los integrantes del equipo',
         },
         {
+          ...SHOTS.laMesaLogin,
+          alt: 'Inicio de sesión con registro de clientes, ingreso por QR y acceso rápido por perfil',
+        },
+        {
           ...SHOTS.laMesaAltaMesa,
           alt: 'Alta de mesa: número, comensales, tipo de mesa y foto sacada con la cámara',
         },
         { ...SHOTS.laMesaQr, alt: 'Mesa creada con su código QR para que el cliente la escanee' },
         { ...SHOTS.laMesaMesas, alt: 'Gestión de mesas: listado con foto, comensales y estado' },
-        { ...SHOTS.laMesaChatMozo, alt: 'Chat de consulta en tiempo real visto por el mozo' },
-        { ...SHOTS.laMesaJuegos, alt: 'Listado de juegos con el descuento de cada uno y si ya se jugó' },
+        { ...SHOTS.laMesaCarta, alt: 'Carta: plato con fotos, descripción, precio y tiempo de preparación' },
+        { ...SHOTS.laMesaChatMozo, alt: 'Chat de consulta en tiempo real visto por el mozo, con respuestas rápidas' },
+        {
+          ...SHOTS.laMesaPedidosMozo,
+          alt: 'Pedidos por confirmar del mozo, con el detalle de cada mesa, total y tiempo estimado',
+        },
+        { ...SHOTS.laMesaJuegos, alt: 'Listado de juegos con el descuento que da cada uno en el primer intento' },
         { ...SHOTS.laMesaAhorcado, alt: 'Ahorcado en juego: letras acertadas en verde y erradas en rojo' },
         { ...SHOTS.laMesaMemotest, alt: 'Memotest en juego, con fotos de platos de la carta' },
+        { ...SHOTS.laMesaTrivia, alt: 'Trivia gastronómica: pregunta 1 de 5 con cuatro opciones' },
+        {
+          ...SHOTS.laMesaGanaste,
+          alt: 'Aviso de juego ganado: en juego libre el descuento se gana solo en el primer intento',
+        },
+        {
+          ...SHOTS.laMesaEncuesta,
+          alt: 'Resultados de la encuesta: gráfico de la calificación general promedio por día',
+        },
       ],
       sections: [
         {

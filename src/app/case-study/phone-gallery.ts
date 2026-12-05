@@ -209,7 +209,7 @@ export class PhoneGallery {
     const target = Math.max(0, Math.min(index, this.shots().length - 1));
     this.current.set(target);
     const el = this.viewport().nativeElement;
-    const reduce = el.ownerDocument.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = el.ownerDocument.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     el.scrollTo?.({ left: target * el.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
   }
 

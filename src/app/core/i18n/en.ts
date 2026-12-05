@@ -84,7 +84,7 @@ export const en: Dictionary = {
       media: [
         { ...SHOTS.laMesaMesas, alt: 'Table management: list with photo, seats and status' },
         { ...SHOTS.laMesaPortada, alt: 'LA MESA start screen with the logo and the team members' },
-        { ...SHOTS.laMesaJuegos, alt: 'Games list with each discount and whether it was already played' },
+        { ...SHOTS.laMesaJuegos, alt: 'Games list with the discount each one gives on the first try' },
       ],
     },
     medium: [
@@ -246,15 +246,33 @@ export const en: Dictionary = {
       media: [
         { ...SHOTS.laMesaPortada, alt: 'LA MESA start screen with the logo and the team members' },
         {
+          ...SHOTS.laMesaLogin,
+          alt: 'Log in screen with customer sign-up, QR entry and quick access by profile',
+        },
+        {
           ...SHOTS.laMesaAltaMesa,
           alt: 'New table form: number, seats, table type and a photo taken with the camera',
         },
         { ...SHOTS.laMesaQr, alt: 'New table created with its QR code for the customer to scan' },
         { ...SHOTS.laMesaMesas, alt: 'Table management: list with photo, seats and status' },
-        { ...SHOTS.laMesaChatMozo, alt: 'Real-time question chat, waiter view' },
-        { ...SHOTS.laMesaJuegos, alt: 'Games list with each discount and whether it was already played' },
+        { ...SHOTS.laMesaCarta, alt: 'Menu: dish with photos, description, price and preparation time' },
+        { ...SHOTS.laMesaChatMozo, alt: 'Real-time question chat, waiter view, with quick replies' },
+        {
+          ...SHOTS.laMesaPedidosMozo,
+          alt: "Waiter's orders to confirm, with each table's items, total and estimated time",
+        },
+        { ...SHOTS.laMesaJuegos, alt: 'Games list with the discount each one gives on the first try' },
         { ...SHOTS.laMesaAhorcado, alt: 'Hangman in progress: right letters in green, wrong ones in red' },
         { ...SHOTS.laMesaMemotest, alt: 'Memory game in progress, with photos of dishes from the menu' },
+        { ...SHOTS.laMesaTrivia, alt: 'Food trivia: question 1 of 5 with four options' },
+        {
+          ...SHOTS.laMesaGanaste,
+          alt: 'Game won notice: in free play the discount is only earned on the first try',
+        },
+        {
+          ...SHOTS.laMesaEncuesta,
+          alt: 'Survey results: chart of the average overall rating per day',
+        },
       ],
       sections: [
         {

@@ -2,7 +2,7 @@ import type { Media } from './i18n/model';
 
 /**
  * Capturas de los proyectos (en public/img/proyectos/): del celular de Ezequiel y de las que
- * le pasaron por WhatsApp (LA MESA, octubre 2026), de la demo (Aroma & Miga, productos destacados, y Fotograma).
+ * le pasaron por WhatsApp (LA MESA, octubre y diciembre 2026), de la demo (Aroma & Miga, productos destacados, y Fotograma).
  * Acá van la ruta y el tamaño real; el `alt` va en cada idioma.
  */
 export const SHOTS = {
@@ -15,6 +15,13 @@ export const SHOTS = {
   laMesaJuegos: { src: '/img/proyectos/la-mesa-juegos.webp', width: 480, height: 960 },
   laMesaAhorcado: { src: '/img/proyectos/la-mesa-ahorcado.webp', width: 480, height: 960 },
   laMesaMemotest: { src: '/img/proyectos/la-mesa-memotest.webp', width: 480, height: 960 },
+  laMesaTrivia: { src: '/img/proyectos/la-mesa-trivia.webp', width: 480, height: 960 },
+  laMesaGanaste: { src: '/img/proyectos/la-mesa-ganaste.webp', width: 480, height: 960 },
+  // Pantallas de módulos de los compañeros, para mostrar el recorrido completo de la app.
+  laMesaLogin: { src: '/img/proyectos/la-mesa-login.webp', width: 480, height: 960 },
+  laMesaCarta: { src: '/img/proyectos/la-mesa-carta.webp', width: 480, height: 960 },
+  laMesaPedidosMozo: { src: '/img/proyectos/la-mesa-pedidos-mozo.webp', width: 480, height: 960 },
+  laMesaEncuesta: { src: '/img/proyectos/la-mesa-encuesta.webp', width: 480, height: 960 },
   // Capturas de escritorio: cada una con un recorte para mobile (ver `Shot.mobile`).
   fotogramaButacas: {
     src: '/img/proyectos/fotograma-butacas.webp',
